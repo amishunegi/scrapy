@@ -1,19 +1,17 @@
 from scrapy.spiders import Spider
 from scrapy.utils.spider import iterate_spider_output
 
-
 class InitSpider(Spider):
     """Base Spider with initialization facilities"""
 
     def start_requests(self):
-        self._postinit_reqs = super().start_requests()
-        return iterate_spider_output(self.init_request())
+        pass
 
     def initialized(self, response=None):
         """This method must be set as the callback of your last initialization
         request. See self.init_request() docstring for more info.
         """
-        return self.__dict__.pop("_postinit_reqs")
+        pass
 
     def init_request(self):
         """This function should return one initialization request, with the
@@ -28,4 +26,4 @@ class InitSpider(Spider):
         overridden only when you need to perform requests to initialize your
         spider
         """
-        return self.initialized()
+        pass
